@@ -1,42 +1,54 @@
-# PGPB Functional Marker Gene Screening
+# PGPB Marker Gene Screening
 
-Screens reference genomes of plant-growth-promoting bacteria (PGPB) — Bacillus,
-Pseudomonas, and Azospirillum species — for three functional marker genes via BLASTp:
+A BLASTp-based pipeline to screen bacterial genomes for functional marker genes
+associated with plant-growth-promoting bacteria (PGPB) traits: nitrogen fixation
+(nifH), phosphate solubilization / mineral phosphate mobilization (pqqC), and
+stress-ethylene modulation via ACC deaminase (acdS).
 
-- nifH — nitrogenase iron protein (nitrogen fixation)
-- pqqC — pyrroloquinoline-quinone synthase (mineral phosphate solubilization)
-- acdS — 1-aminocyclopropane-1-carboxylate (ACC) deaminase (ethylene stress modulation)
+## What this does
+
+24 genomes (Bacillus, Pseudomonas, and Azospirillum species, plus a few outgroups)
+were screened against curated Swiss-Prot/NCBI reference sequences for three marker
+genes, using BLASTp with an identity/e-value threshold and a false-positive filter
+for a known cross-reacting enzyme family.
 
 ## Pipeline
 
-1. scripts/01_download_genomes.sh - pull genome/protein/GFF3 data for all accessions in data/accessions.txt via NCBI datasets
-2. scripts/02_build_blast_db.sh - build a per-genome BLAST protein database
-3. scripts/03_run_blastp.sh - BLASTp each genome against data/marker_refs/marker_references.fasta
+1. `scripts/01_download_genomes.sh` — pull genome/protein/GFF3 data for all 24
+   accessions via NCBI datasets
+2. `scripts/02_build_blast_db.sh` — build a per-genome BLASTp database from each
+   protein FASTA
+3. `scripts/03_run_blastp.sh` — query all genomes against the marker reference set
+   (`data/marker_refs/marker_references.fasta`)
+4. `scripts/04_build_summary_table.py` — parse BLAST hits into a presence/absence
+   table (`results/summary_table.csv`), applying identity thresholds and false-positive
+   filtering
 
-## Reference sequences (data/marker_refs/)
+## Key finding
 
-| Gene | Source | Accession |
-|------|--------|-----------|
-| nifH | Rhizobium etli | UniProt P00462 |
-| pqqC | Pseudomonas aeruginosa PAO1 | UniProt Q9I2C2 |
-| pqqC | Acinetobacter calcoaceticus | UniProt P07780 |
-| acdS | Pseudomonas putida UW4 | NCBI WP_015096487.1 |
+Two patterns fell out of the data worth flagging:
 
-## Hit-calling criteria
-
-A hit is called present only above 40% identity, e-value <= 1e-10. Hits in the
-30-39% identity range for acdS are treated as inconclusive by default, because the
-PF00291 PLP-dependent enzyme superfamily is broad and cross-reacts with unrelated
-enzymes (notably D-cysteine desulfhydrase / D-cysteate sulfo-lyase). These are
-resolved with a reciprocal BLAST against Swiss-Prot before being called present or absent.
+- **Systematic false positives in Pseudomonas acdS hits.** Most Pseudomonas genomes
+  return a 36–39% identity hit annotated as "D-cysteine desulfhydrase" or "D-cysteate
+  sulfo-lyase" — a cross-reaction from the broad PF00291 PLP-dependent enzyme
+  superfamily, not genuine ACC deaminase. This was confirmed via reciprocal BLAST on
+  the P. aeruginosa PAO1 hit and filtered out accordingly (see `docs/methods_notes.md`).
+- **Azospirillum nifH+pqqC without acdS.** Five independent Azospirillum strains carry
+  both nifH and pqqC but genuinely lack acdS — consistent across strains, so treated as
+  a real biological absence rather than a pipeline gap.
 
 ## Results
 
-See results/summary_table.csv for the full presence/absence matrix across all
-screened genomes (nifH, pqqC, acdS).
+| Marker | Present | Total |
+|--------|---------|-------|
+| nifH   | 8       | 24    |
+| pqqC   | 15      | 24    |
+| acdS (confirmed) | 4 | 24 |
+
+Full per-genome breakdown: `results/summary_table.csv`
 
 ## Requirements
 
-- NCBI datasets CLI
-- BLAST+ (makeblastdb, blastp)
-- Internet access for reference sequence retrieval (UniProt REST API, NCBI eutils)
+- BLAST+ (`makeblastdb`, `blastp`)
+- NCBI `datasets` CLI
+- Python 3
