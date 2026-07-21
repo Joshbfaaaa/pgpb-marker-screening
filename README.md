@@ -30,11 +30,11 @@ Two patterns fell out of the data worth flagging:
 
 - **Systematic false positives in Pseudomonas acdS hits.** Most Pseudomonas genomes
   return a 36–39% identity hit annotated as "D-cysteine desulfhydrase" or "D-cysteate
-  sulfo-lyase" — a cross-reaction from the broad PF00291 PLP-dependent enzyme
+  sulfo-lyase" a cross-reaction from the broad PF00291 PLP-dependent enzyme
   superfamily, not genuine ACC deaminase. This was confirmed via reciprocal BLAST on
   the P. aeruginosa PAO1 hit and filtered out accordingly (see `docs/methods_notes.md`).
 - **Azospirillum nifH+pqqC without acdS.** Five independent Azospirillum strains carry
-  both nifH and pqqC but genuinely lack acdS — consistent across strains, so treated as
+  both nifH and pqqC but genuinely lack acdS  consistent across strains, so treated as
   a real biological absence rather than a pipeline gap.
 
 ## Results
