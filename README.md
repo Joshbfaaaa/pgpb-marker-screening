@@ -10,8 +10,7 @@ stress-ethylene modulation via ACC deaminase (acdS).
 24 genomes (Bacillus, Pseudomonas, and Azospirillum species, plus a few outgroups)
 were screened against curated Swiss-Prot/NCBI reference sequences for three marker
 genes, using BLASTp with an identity/e-value threshold and a false-positive filter
-for a known cross-reacting enzyme family.Genome accessions can be queried in the NCBI Assembly database to retrieve organism names and associated metadata
-
+for a known cross-reacting enzyme family. accession_candidates.txt contains the organism names corresponding to each accession used in this analysis.
 ## Pipeline
 
 1. `scripts/01_download_genomes.sh` — pull genome/protein/GFF3 data for all 24
