@@ -1,0 +1,5 @@
+pgpb_genomes.zip
+pgpb_genomes_raw/
+blast_db/
+*.faa
+*.fna
