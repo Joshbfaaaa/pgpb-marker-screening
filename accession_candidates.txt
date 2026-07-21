@@ -1,0 +1,72 @@
+=== Bacillus subtilis ===
+GCF_000009045.1 Bacillus subtilis subsp. subtilis str. 168 Complete Genome
+
+=== Bacillus amyloliquefaciens ===
+GCF_019396925.1 Bacillus amyloliquefaciens Complete Genome
+
+=== Bacillus megaterium ===
+GCF_006094495.1 Priestia megaterium NBRC 15308 = ATCC 14581 Complete Genome
+
+=== Bacillus velezensis ===
+GCF_000015785.2 Bacillus velezensis FZB42 Complete Genome
+
+=== Bacillus cereus ===
+GCF_006094295.1 Bacillus cereus ATCC 14579 Complete Genome
+
+=== Bacillus licheniformis ===
+GCF_034478925.1 Bacillus licheniformis Complete Genome
+
+=== Bacillus pumilus ===
+GCF_000017885.4 Bacillus pumilus SAFR-032 Complete Genome
+
+=== Bacillus thuringiensis ===
+GCF_000161615.1 Bacillus thuringiensis serovar berliner ATCC 10792 Chromosome
+
+=== Pseudomonas fluorescens ===
+GCF_900215245.1 Pseudomonas fluorescens Chromosome
+
+=== Pseudomonas putida ===
+GCF_000412675.1 Pseudomonas putida NBRC 14164 Complete Genome
+
+=== Pseudomonas protegens ===
+GCF_900560965.1 Pseudomonas protegens CHA0 Complete Genome
+
+=== Pseudomonas chlororaphis ===
+GCF_036689615.1 Pseudomonas chlororaphis subsp. chlororaphis Complete Genome
+
+=== Pseudomonas aeruginosa ===
+GCF_000006765.1 Pseudomonas aeruginosa PAO1 Complete Genome
+
+=== Pseudomonas stutzeri ===
+GCF_019704535.1 Stutzerimonas stutzeri Complete Genome
+
+=== Pseudomonas koreensis ===
+GCF_001654515.1 Pseudomonas koreensis Complete Genome
+
+=== Pseudomonas syringae ===
+GCF_018394375.1 Pseudomonas syringae Complete Genome
+
+=== Azospirillum brasilense ===
+GCF_007827425.1 Azospirillum brasilense Contig
+
+=== Azospirillum lipoferum ===
+GCF_008364955.1 Azospirillum lipoferum Scaffold
+
+=== Azospirillum amazonense ===
+GCF_029594735.1 Nitrospirillum amazonense Scaffold
+
+=== Azospirillum thiophilum ===
+GCF_001305595.1 Azospirillum thiophilum Complete Genome
+
+=== Azospirillum humicireducens ===
+GCF_001639105.2 Azospirillum humicireducens Chromosome
+
+=== Azospirillum oryzae ===
+GCF_013347285.1 Azospirillum oryzae Complete Genome
+
+=== Azospirillum picis ===
+GCF_030814895.1 Azospirillum picis Contig
+
+=== Azospirillum canadense ===
+GCF_025961225.1 Azospirillum canadense Contig
+
